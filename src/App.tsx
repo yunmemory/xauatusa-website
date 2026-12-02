@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion'
-import { ArrowRight, BookOpen, ChevronDown, ChevronRight, Globe, HeartHandshake, Landmark, Link2, Mail, Menu, Sprout, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronRight, Clock, Globe, HeartHandshake, Landmark, Link2, Mail, MapPin, Menu, Sprout, Video, X } from 'lucide-react'
 import seal from '@/assets/seal-hd.webp'
 import { content, EMAIL, type Lang } from '@/content'
 import { bylaws, BYLAWS_VERSION } from '@/bylaws'
@@ -121,8 +121,8 @@ function Hero({ c, isZh }: { c: C; isZh: boolean }) {
             <img
               src={seal}
               alt={c.nameFull}
-              width={1278}
-              height={1278}
+              width={1400}
+              height={1400}
               className="h-full w-full drop-shadow-[0_24px_48px_rgba(92,58,34,0.28)]"
               draggable={false}
             />
@@ -162,24 +162,24 @@ function Hero({ c, isZh }: { c: C; isZh: boolean }) {
 
         <motion.div {...fade(1.2)} className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
           <a
-            href="#join"
+            href="#ceremony"
             className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-[18px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(156,104,69,0.7)] transition-all duration-300 hover:bg-brand-deep active:scale-[0.97]"
           >
-            {c.hero.ctaJoin}
+            {c.hero.ctaCeremony}
           </a>
-          <a href="#about" className="group inline-flex items-center gap-1 text-[18px] font-medium text-brand transition-colors hover:text-brand-deep">
-            {c.hero.ctaMore}
+          <a href="#join" className="group inline-flex items-center gap-1 text-[18px] font-medium text-brand transition-colors hover:text-brand-deep">
+            {c.hero.ctaJoin}
             <ChevronRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         </motion.div>
 
-        <motion.div {...fade(1.35)} className="mt-8 inline-flex items-center gap-2.5 text-[15px] text-brand-deep/80">
+        <motion.a href="#ceremony" {...fade(1.35)} className="mt-8 inline-flex items-center gap-2.5 text-[15px] text-brand-deep/80 transition-colors hover:text-brand">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-gold opacity-70" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
           </span>
           {c.hero.status}
-        </motion.div>
+        </motion.a>
       </motion.div>
 
       <motion.a
@@ -246,14 +246,164 @@ function Statement({ c, isZh }: { c: C; isZh: boolean }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Founding ceremony                                                   */
+/* ------------------------------------------------------------------ */
+
+const CEREMONY_START = Date.parse('2026-12-05T17:00:00-05:00')
+const CEREMONY_END = Date.parse('2026-12-05T19:00:00-05:00')
+const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=133-29+41st+Ave%2C+Flushing%2C+NY+11355'
+const FACT_ICONS = [Clock, MapPin, Video]
+
+function Countdown({ c }: { c: C }) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(id)
+  }, [])
+  if (now >= CEREMONY_END) return null
+  if (now >= CEREMONY_START) {
+    return (
+      <div className="mt-10 inline-flex items-center gap-3 rounded-full bg-white/10 px-5 py-2.5 text-[17px] font-medium text-brand-ivory">
+        <span className="relative flex h-2.5 w-2.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-gold opacity-70" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-gold" />
+        </span>
+        {c.ceremony.live}
+      </div>
+    )
+  }
+  const left = Math.floor((CEREMONY_START - now) / 1000)
+  const parts = [Math.floor(left / 86400), Math.floor((left % 86400) / 3600), Math.floor((left % 3600) / 60), left % 60]
+  return (
+    <div className="mt-10">
+      <div className="text-[14px] font-medium tracking-[0.04em] text-brand-apricot/70">{c.ceremony.countdownTitle}</div>
+      <div className="mt-3 grid max-w-[360px] grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off">
+        {parts.map((v, i) => (
+          <div key={i} className="rounded-2xl border border-white/10 bg-white/[0.07] py-3 text-center backdrop-blur-sm">
+            <div className="text-[30px] font-semibold leading-none tabular-nums text-brand-ivory sm:text-[36px]">{String(v).padStart(2, '0')}</div>
+            <div className="mt-2 text-[13px] text-brand-apricot/65">{c.ceremony.units[i]}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Ceremony({ c }: { c: C }) {
+  const rsvp = `mailto:${EMAIL}?subject=${encodeURIComponent(c.ceremony.mailSubject)}&body=${encodeURIComponent(c.ceremony.mailBody)}`
+  return (
+    <section id="ceremony" className="bg-brand-ivory py-24 sm:py-36">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Heading eyebrow={c.ceremony.eyebrow} title={c.ceremony.title} center />
+        <Reveal delay={0.1}>
+          <p className="mx-auto mt-5 max-w-2xl text-center text-[20px] leading-[1.7] text-brand-deep sm:text-[22px]">{c.ceremony.lead}</p>
+        </Reveal>
+
+        <Reveal className="mt-12 sm:mt-16">
+          <div className="card-soft grid overflow-hidden rounded-[36px] bg-white lg:grid-cols-[0.92fr_1.08fr]">
+            {/* date panel */}
+            <div className="night relative overflow-hidden p-8 text-brand-ivory sm:p-12">
+              <Twinkles count={45} />
+              <div className="relative">
+                <div className="text-[15px] font-semibold tracking-[0.3em] text-brand-gold">2026</div>
+                <div className="text-gradient-gold mt-2 text-[clamp(84px,22vw,150px)] font-bold leading-[0.95] tracking-[-0.04em] tabular-nums">
+                  {c.ceremony.dateBig}
+                </div>
+                <div className="mt-4 text-[22px] font-medium sm:text-[24px]">{c.ceremony.dateLine}</div>
+                <Countdown c={c} />
+                <div className="mt-10 border-t border-white/10 pt-6">
+                  <div className="text-[14px] font-medium tracking-[0.04em] text-brand-apricot/70">{c.ceremony.zonesTitle}</div>
+                  <dl className="mt-3 space-y-2">
+                    {c.ceremony.zones.map((z) => (
+                      <div key={z.c} className="flex items-baseline justify-between gap-4 text-[17px]">
+                        <dt className="text-brand-apricot/80">{z.c}</dt>
+                        <dd className="font-medium tabular-nums text-brand-ivory">{z.t}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            {/* details panel */}
+            <div className="p-8 sm:p-12">
+              <dl className="space-y-7">
+                {c.ceremony.facts.map((f, i) => {
+                  const Icon = FACT_ICONS[i]
+                  return (
+                    <div key={f.k} className="flex gap-5">
+                      <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-brand-apricot text-brand">
+                        <Icon className="h-6 w-6" strokeWidth={1.75} />
+                      </span>
+                      <div className="min-w-0">
+                        <dt className="text-[14px] font-semibold text-brand-gold">{f.k}</dt>
+                        <dd className="mt-0.5 text-[24px] font-semibold leading-snug tracking-[-0.01em] text-brand-ink sm:text-[26px]">{f.v}</dd>
+                        <dd className="mt-1 text-[16px] leading-[1.6] text-brand-ink/65">{f.s}</dd>
+                        {i === 1 && (
+                          <dd className="mt-2">
+                            <a href={MAP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[16px] font-medium text-brand underline-offset-4 hover:underline">
+                              {c.ceremony.map}
+                              <ArrowUpRight className="h-4 w-4" />
+                            </a>
+                          </dd>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+              </dl>
+
+              <div className="mt-10 border-t border-black/5 pt-8">
+                <h3 className="text-[20px] font-semibold text-brand-ink">{c.ceremony.agendaTitle}</h3>
+                <ol className="mt-4 space-y-3">
+                  {c.ceremony.agenda.map((a, i) => (
+                    <li key={a} className="flex gap-4 text-[17px] leading-[1.6] text-brand-ink/80">
+                      <span className="w-6 flex-none font-semibold tabular-nums text-brand-gold">{i + 1}</span>
+                      <span>{a}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-3 pl-10 text-[14px] text-brand-stone">{c.ceremony.agendaNote}</p>
+              </div>
+
+              <ul className="mt-8 space-y-2.5 rounded-3xl bg-brand-ivory p-6">
+                {c.ceremony.notes.map((n) => (
+                  <li key={n} className="flex gap-3 text-[16px] leading-[1.65] text-brand-deep">
+                    <Star className="mt-[7px] h-3 w-3 flex-none text-brand-gold" />
+                    <span>{n}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8">
+                <a
+                  href={rsvp}
+                  className="inline-flex items-center gap-3 rounded-full bg-brand px-8 py-3.5 text-[18px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(156,104,69,0.7)] transition-all duration-300 hover:bg-brand-deep active:scale-[0.97]"
+                >
+                  <Mail className="h-5 w-5" />
+                  {c.ceremony.rsvp}
+                </a>
+                <p className="mt-4 break-words text-[15px] leading-[1.65] text-brand-ink/60">
+                  {c.ceremony.rsvpNote} <span className="font-medium text-brand">{EMAIL}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* Emblem story: pinned stage that zooms into each detail              */
 /* ------------------------------------------------------------------ */
 
 const VIEW = {
   full: { s: 1, fx: 0.5, fy: 0.5 },
-  arch: { s: 2.25, fx: 0.5, fy: 0.655 },
-  star: { s: 3.1, fx: 0.5, fy: 0.475 },
-  ring: { s: 1.7, fx: 0.5, fy: 0.33 },
+  arch: { s: 2.25, fx: 0.5, fy: 0.675 },
+  star: { s: 3.1, fx: 0.5, fy: 0.51 },
+  ring: { s: 1.7, fx: 0.5, fy: 0.37 },
 }
 const SEQ = [VIEW.full, VIEW.full, VIEW.arch, VIEW.arch, VIEW.star, VIEW.star, VIEW.ring, VIEW.ring, VIEW.full, VIEW.full]
 const STOPS = [0, 0.14, 0.24, 0.36, 0.46, 0.58, 0.68, 0.8, 0.9, 1]
@@ -341,8 +491,8 @@ function EmblemStory({ c }: { c: C }) {
             <motion.img
               src={seal}
               alt={c.nameFull}
-              width={1278}
-              height={1278}
+              width={1400}
+              height={1400}
               style={{ scale, x, y }}
               className="absolute inset-[11%] h-[78%] w-[78%] will-change-transform"
               draggable={false}
@@ -519,7 +669,7 @@ export default function App() {
               <img src={seal} alt="" className="h-8 w-8" width={32} height={32} />
               <span className="text-[16px] font-semibold tracking-[-0.01em] text-brand-ink">{c.nameShort}</span>
             </a>
-            <nav className="hidden items-center gap-7 lg:flex">
+            <nav className="hidden items-center gap-6 lg:flex">
               {c.nav.map((n) => (
                 <a key={n.id} href={`#${n.id}`} className="text-[15px] text-brand-ink/75 transition-colors hover:text-brand">
                   {n.label}
@@ -579,6 +729,7 @@ export default function App() {
         <main>
           <Hero c={c} isZh={isZh} />
           <Statement c={c} isZh={isZh} />
+          <Ceremony c={c} />
 
           {/* ---------------- about ---------------- */}
           <section id="about" className="bg-white py-24 sm:py-36">
