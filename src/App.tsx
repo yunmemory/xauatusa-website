@@ -12,6 +12,8 @@ import {
 } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronRight, Clock, Globe, HeartHandshake, Landmark, Link2, Mail, MapPin, Menu, Sprout, Video, X } from 'lucide-react'
 import seal from '@/assets/seal-hd.webp'
+import wechatQr from '@/assets/wechat-group-qr.png'
+import { AlmaMater } from '@/alma'
 import { content, EMAIL, type Lang } from '@/content'
 import { bylaws, BYLAWS_VERSION } from '@/bylaws'
 import { Constellation, CountUp, EASE, Reveal, ScrollLitText, Twinkles } from '@/fx'
@@ -386,6 +388,14 @@ function Ceremony({ c }: { c: C }) {
                 <p className="mt-4 break-words text-[15px] leading-[1.65] text-brand-ink/60">
                   {c.ceremony.rsvpNote} <span className="font-medium text-brand">{EMAIL}</span>
                 </p>
+              </div>
+
+              <div className="mt-8 flex items-center gap-5 border-t border-black/5 pt-8">
+                <img src={wechatQr} alt={c.wechat.alt} width={658} height={658} loading="lazy" className="h-28 w-28 flex-none rounded-xl border border-black/10 sm:h-32 sm:w-32" />
+                <div className="min-w-0">
+                  <div className="text-[19px] font-semibold text-brand-ink">{c.wechat.title}</div>
+                  <p className="mt-1.5 text-[15px] leading-[1.65] text-brand-ink/65">{c.wechat.short}</p>
+                </div>
               </div>
             </div>
           </div>
@@ -808,6 +818,7 @@ export default function App() {
             </div>
           </section>
 
+          <AlmaMater c={c} />
           <EmblemStory c={c} />
           <Timeline c={c} />
 
@@ -918,6 +929,18 @@ export default function App() {
                   </li>
                 ))}
               </ol>
+
+              <Reveal className="mt-4 md:mt-5">
+                <div className="flex flex-col items-center gap-7 rounded-[28px] border border-white/10 bg-white/[0.06] p-8 backdrop-blur-sm sm:flex-row sm:gap-10 sm:p-10">
+                  <img src={wechatQr} alt={c.wechat.alt} width={658} height={658} loading="lazy" className="h-[210px] w-[210px] flex-none rounded-2xl" />
+                  <div className="text-center sm:text-left">
+                    <div className="text-[14px] font-semibold tracking-[0.06em] text-brand-gold">WeChat</div>
+                    <h3 className="mt-2 text-[26px] font-semibold sm:text-[30px]">{c.wechat.title}</h3>
+                    <p className="mt-3 text-[17px] leading-[1.75] text-brand-apricot/80">{c.wechat.d}</p>
+                    <p className="mt-2 text-[15px] leading-[1.7] text-brand-apricot/55">{c.wechat.note}</p>
+                  </div>
+                </div>
+              </Reveal>
 
               <Reveal className="mt-14 text-center">
                 <a
