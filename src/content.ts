@@ -1,19 +1,34 @@
 export type Lang = 'zh' | 'en'
+/** Every page of the site. Paths live in site.tsx. */
+export type PageId = 'home' | 'about' | 'team' | 'events' | 'founding' | 'alma' | 'join' | 'notFound'
 
 export const EMAIL = 'info@xauatusa.org'
 
 const zh = {
+  notFound: {
+    title: '这个页面不存在',
+    body: '链接可能已经更改。可以回到首页，或从上方菜单找到你要的内容。',
+    cta: '回到首页',
+  },
   nav: [
-    { id: 'founding', label: '成立大会' },
-    { id: 'about', label: '关于' },
-    { id: 'mission', label: '宗旨' },
-    { id: 'team', label: '组织架构' },
-    { id: 'events', label: '活动' },
-    { id: 'alma', label: '母校' },
-    { id: 'emblem', label: '会徽' },
-    { id: 'bylaws', label: '章程' },
-    { id: 'join', label: '加入我们' },
-  ],
+    { page: 'about', label: '关于' },
+    { page: 'team', label: '组织架构' },
+    { page: 'events', label: '活动' },
+    { page: 'alma', label: '母校' },
+    { page: 'join', label: '加入我们' },
+  ] as { page: PageId; label: string }[],
+  homeLabel: '首页',
+  menuLabel: '菜单',
+  pageTitles: {
+    home: '西安建筑科技大学美国校友会',
+    about: '关于我们',
+    team: '组织架构',
+    events: '活动',
+    founding: '成立大会',
+    alma: '我们的母校',
+    join: '加入我们',
+    notFound: '页面不存在',
+  } as Record<PageId, string>,
   langSwitch: 'EN',
   nameShort: '西建大美国校友会',
   nameFull: '西安建筑科技大学美国校友会',
@@ -65,10 +80,34 @@ const zh = {
     gallery: ['主持人宣布大会开幕', '创会成员致辞', '颁发创会成员聘书', '接过聘书', '校旗前握手留念'],
     close: '关闭',
     teamLink: '查看第一届领导成员',
+    pageTitle: '成立大会',
+    pageEyebrow: '2026 年 12 月 5 日 · 纽约法拉盛',
+  },
+  home: {
+    foundingEyebrow: '2026 年 12 月 5 日 · 纽约',
+    foundingBody: '各地校友线下线上同聚，审议通过章程和十二项决议，确认第一届创会领导成员。母校赵祥模校长发来视频祝贺。',
+    foundingCta: '看成立大会回顾',
+    exploreTitle: '了解校友会',
+    explore: [
+      { page: 'about', t: '关于我们', d: '我们是谁、做什么：宗旨、会徽释义、筹备历程和章程。' },
+      { page: 'team', t: '组织架构', d: '第一届创会领导成员。' },
+      { page: 'events', t: '活动', d: '下一场活动正在筹备；成立大会的回顾在这里。' },
+      { page: 'alma', t: '母校', d: '校史、宣传片、老照片和校歌。' },
+    ] as { page: PageId; t: string; d: string }[],
+    joinTitle: '欢迎每一位建大人',
+    joinBody: '在美国生活、学习或工作的建大校友和师生，都欢迎加入。',
+    joinCta: '了解如何加入',
   },
   about: {
     eyebrow: 'About',
     title: '以母校为圆心',
+    sections: [
+      { id: 'intro', label: '简介' },
+      { id: 'mission', label: '宗旨' },
+      { id: 'emblem', label: '会徽' },
+      { id: 'timeline', label: '历程' },
+      { id: 'bylaws', label: '章程' },
+    ],
     body: [
       '西安建筑科技大学美国校友会由在美校友自发发起，从一个美国校友微信群发展而来，2026 年 12 月 5 日在纽约正式成立。目前已登记校友一百余名，分布在纽约、波士顿、洛杉矶、旧金山、西雅图、达拉斯、夏威夷等地。我们希望把散居全美的建大人重新联系起来：彼此照应，提携后辈，也为母校的发展尽一份力。',
       '校友会面向全美国的建大校友，正在推进法人注册，目标是在纽约州登记为独立的会员制非营利组织。会员不缴强制会费，捐赠完全自愿。',
@@ -118,6 +157,7 @@ const zh = {
   events: {
     eyebrow: 'Events',
     title: '活动',
+    lead: '年度大会、地区聚会和专业交流，都会在这里发布。',
     upcomingTitle: '即将举行',
     empty: '下一场活动正在筹备。',
     emptyBody: '想在你所在的城市办一次聚会，写信告诉我们，校友会帮你联系附近的校友。',
@@ -127,7 +167,7 @@ const zh = {
     pastTitle: '往期回顾',
     recap: '看回顾',
     list: [
-      { year: '2026', day: '12.05', title: '成立大会暨 2026 年全体会议', place: '纽约法拉盛，线上同步', d: '审议通过章程和十二项决议，确认第一届创会领导成员，颁发聘书。', href: '#founding' },
+      { year: '2026', day: '12.05', title: '成立大会暨 2026 年全体会议', place: '纽约法拉盛，线上同步', d: '审议通过章程和十二项决议，确认第一届创会领导成员，颁发聘书。', page: 'founding' as PageId },
     ],
   },
   alma: {
@@ -201,7 +241,7 @@ const zh = {
     lead: '《西安建筑科技大学美国校友会章程》已在 2026 年 12 月 5 日的成立大会上审议通过。通过后的定稿正在整理，下面仍是 11 月 1 日讨论稿的全文，定稿发布后替换。',
     notes: [
       '部分条款尚待律师审阅，正式文本以注册后通过的版本为准。',
-      '第一届创会领导成员见本页“组织架构”一栏。',
+      '第一届创会领导成员见“组织架构”页。',
     ],
     langNote: '',
     feedback: '对章程有意见或建议，欢迎来信：',
@@ -225,6 +265,7 @@ const zh = {
     contact: '联系邮箱',
   },
   footer: {
+    contact: '联系我们',
     note: '本站由校友会秘书处维护。',
     rights: '© 2026 西安建筑科技大学美国校友会',
   },
@@ -233,17 +274,30 @@ const zh = {
 type Content = typeof zh
 
 const en: Content = {
+  notFound: {
+    title: 'This page does not exist',
+    body: 'The link may have changed. Go back to the home page, or find what you need in the menu above.',
+    cta: 'Back to home',
+  },
   nav: [
-    { id: 'founding', label: 'Founding' },
-    { id: 'about', label: 'About' },
-    { id: 'mission', label: 'Mission' },
-    { id: 'team', label: 'Leadership' },
-    { id: 'events', label: 'Events' },
-    { id: 'alma', label: 'XAUAT' },
-    { id: 'emblem', label: 'Emblem' },
-    { id: 'bylaws', label: 'Bylaws' },
-    { id: 'join', label: 'Join' },
+    { page: 'about', label: 'About' },
+    { page: 'team', label: 'Leadership' },
+    { page: 'events', label: 'Events' },
+    { page: 'alma', label: 'XAUAT' },
+    { page: 'join', label: 'Join' },
   ],
+  homeLabel: 'Home',
+  menuLabel: 'Menu',
+  pageTitles: {
+    home: 'XAUAT U.S. Alumni Association',
+    about: 'About us',
+    team: 'Leadership',
+    events: 'Events',
+    founding: 'Founding meeting',
+    alma: 'Our alma mater',
+    join: 'Join us',
+    notFound: 'Page not found',
+  },
   langSwitch: '中文',
   nameShort: 'XAUAT U.S. Alumni',
   nameFull: 'XAUAT U.S. Alumni Association',
@@ -295,10 +349,34 @@ const en: Content = {
     gallery: ['The host opens the ceremony', 'Remarks from a founding officer', 'Presenting certificates of appointment', 'Receiving a certificate', 'A handshake in front of the university flag'],
     close: 'Close',
     teamLink: 'See the first leadership team',
+    pageTitle: 'Founding meeting',
+    pageEyebrow: 'December 5, 2026 · Flushing, New York',
+  },
+  home: {
+    foundingEyebrow: 'December 5, 2026 · New York',
+    foundingBody: 'Alumni met in person and online, adopted the bylaws and twelve resolutions, and confirmed the first founding leadership team. President Zhao Xiangmo of XAUAT sent a video greeting.',
+    foundingCta: 'See the founding recap',
+    exploreTitle: 'Get to know us',
+    explore: [
+      { page: 'about', t: 'About us', d: 'Who we are and what we do: mission, emblem, our story so far, and the bylaws.' },
+      { page: 'team', t: 'Leadership', d: 'The first founding leadership team.' },
+      { page: 'events', t: 'Events', d: 'The next event is being planned; the founding meeting recap is here.' },
+      { page: 'alma', t: 'XAUAT', d: 'History, the university film, archive photos and the anthem.' },
+    ],
+    joinTitle: 'Every XAUAT alum is welcome',
+    joinBody: 'If you studied, trained or taught at XAUAT and now live, study or work in the U.S., you are welcome.',
+    joinCta: 'How to join',
   },
   about: {
     eyebrow: 'About',
     title: 'Centered on our alma mater',
+    sections: [
+      { id: 'intro', label: 'Who we are' },
+      { id: 'mission', label: 'Mission' },
+      { id: 'emblem', label: 'Emblem' },
+      { id: 'timeline', label: 'Our story' },
+      { id: 'bylaws', label: 'Bylaws' },
+    ],
     body: [
       'The XAUAT U.S. Alumni Association was started by alumni living in the United States and grew out of a WeChat group for XAUAT graduates here. It was officially founded in New York on December 5, 2026. More than a hundred alumni have registered so far, in New York, Boston, Los Angeles, San Francisco, Seattle, Dallas, Hawaii and beyond. Our aim is to reconnect alumni scattered across the country: to look out for one another, support those who come after us, and give back to our university.',
       'The association serves XAUAT alumni nationwide and is working toward incorporation in New York State as an independent, membership-based nonprofit. Membership carries no mandatory dues; all giving is voluntary.',
@@ -348,6 +426,7 @@ const en: Content = {
   events: {
     eyebrow: 'Events',
     title: 'Events',
+    lead: 'Annual meetings, regional gatherings and professional exchanges are announced here.',
     upcomingTitle: 'Coming up',
     empty: 'The next event is being planned.',
     emptyBody: 'Want to host a gathering in your city? Write to us and we will help you reach alumni nearby.',
@@ -357,7 +436,7 @@ const en: Content = {
     pastTitle: 'Past events',
     recap: 'See the recap',
     list: [
-      { year: '2026', day: '12.05', title: 'Founding ceremony and 2026 general meeting', place: 'Flushing, New York, and online', d: 'Bylaws and twelve resolutions adopted, the first founding leadership team confirmed, certificates of appointment presented.', href: '#founding' },
+      { year: '2026', day: '12.05', title: 'Founding ceremony and 2026 general meeting', place: 'Flushing, New York, and online', d: 'Bylaws and twelve resolutions adopted, the first founding leadership team confirmed, certificates of appointment presented.', page: 'founding' },
     ],
   },
   alma: {
@@ -431,7 +510,7 @@ const en: Content = {
     lead: 'The bylaws of the XAUAT U.S. Alumni Association were adopted at the founding ceremony on December 5, 2026. The adopted text is being finalized; what follows is still the full November 1 draft, to be replaced once the final version is published.',
     notes: [
       'Some provisions are still under legal review; the version adopted after incorporation will govern.',
-      'The first founding leadership team is listed under “Leadership” on this page.',
+      'The first founding leadership team is listed on the Leadership page.',
     ],
     langNote: 'The text is currently available in Chinese only. An official English version will follow the final Chinese text.',
     feedback: 'Comments and suggestions are welcome at ',
@@ -455,6 +534,7 @@ const en: Content = {
     contact: 'Contact',
   },
   footer: {
+    contact: 'Contact us',
     note: 'Maintained by the association’s secretariat.',
     rights: '© 2026 XAUAT U.S. Alumni Association',
   },

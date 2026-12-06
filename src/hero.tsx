@@ -10,6 +10,7 @@ import night3200 from '@/assets/gate/west-gate-night-3200.webp'
 import night2000 from '@/assets/gate/west-gate-night-2000.webp'
 import { content } from '@/content'
 import { EASE, Twinkles } from '@/fx'
+import { href } from '@/site'
 
 type C = (typeof content)['zh']
 
@@ -53,7 +54,7 @@ export function HeroGate({ c, isZh }: { c: C; isZh: boolean }) {
   const sizes = '(max-aspect-ratio: 1/1) 105vh, 250vw'
 
   return (
-    <section ref={track} id="top" className={`gate-hero relative bg-[#0b1226] ${reduce ? 'h-[100svh]' : 'h-[230svh]'}`}>
+    <section ref={track} id="top" data-dark className={`gate-hero relative bg-[#0b1226] ${reduce ? 'h-[100svh]' : 'h-[230svh]'}`}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Each layer is the photograph plus its own sky above and ground below, so the frame has no edges at any zoom. */}
         <motion.div className="gate-stage" style={reduce ? undefined : ({ '--t': drift, '--zp': zoom } as unknown as CSSProperties)}>
@@ -138,12 +139,12 @@ export function HeroGate({ c, isZh }: { c: C; isZh: boolean }) {
             </motion.p>
             <motion.div {...rise(0.62)} className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
               <a
-                href="#join"
+                href={href('join')}
                 className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-8 py-3.5 text-[18px] font-semibold text-brand-ink [@media(max-height:560px)]:py-2 shadow-[0_14px_40px_-12px_rgba(200,155,90,0.8)] transition-[background-color,transform] duration-200 hover:bg-[#e2bb7e] active:scale-[0.97]"
               >
                 {c.hero.ctaJoin}
               </a>
-              <a href="#founding" className="group inline-flex items-center gap-1 text-[18px] font-medium text-brand-ivory transition-colors duration-200 hover:text-brand-gold">
+              <a href={href('founding')} className="group inline-flex items-center gap-1 text-[18px] font-medium text-brand-ivory transition-colors duration-200 hover:text-brand-gold">
                 {c.hero.ctaFounding}
                 <ChevronRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
               </a>

@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { content } from '@/content'
 import { Reveal, Twinkles } from '@/fx'
 import { Lightbox, Player } from '@/media'
+import { asset } from '@/site'
 import filmPoster from '@/assets/alma/film-poster.webp'
 import anthemPoster from '@/assets/alma/anthem-poster.webp'
 import gate1956 from '@/assets/alma/gate-1956.webp'
@@ -19,7 +20,7 @@ import caotangWide from '@/assets/alma/caotang-wide.webp'
 
 type C = (typeof content)['zh']
 
-const MEDIA = `${import.meta.env.BASE_URL}media/`
+const MEDIA = asset('media/')
 const HISTORY_IMG = [null, gate1956, notice1959, rename1994, gateToday]
 /** Order matches `alma.gallery` captions. */
 const GALLERY: { src: string; cell: string }[] = [
@@ -74,12 +75,13 @@ export function AlmaMater({ c }: { c: C }) {
     'flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-brand-ivory transition-colors hover:bg-brand-gold hover:text-brand-ink disabled:opacity-30 disabled:hover:bg-white/10 disabled:hover:text-brand-ivory'
 
   return (
-    <section id="alma" className="night relative overflow-hidden py-24 text-brand-ivory sm:py-36">
+    // Opens its own page: the header sits on this dark band.
+    <section id="alma" data-dark className="night relative overflow-hidden pb-24 pt-28 text-brand-ivory sm:pb-36 sm:pt-40">
       <Twinkles count={60} />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="text-center">
           <div className="text-[15px] font-semibold tracking-[0.02em] text-brand-gold">{a.eyebrow}</div>
-          <h2 className="mt-3 text-[40px] font-semibold leading-[1.1] tracking-[-0.015em] sm:text-[56px] lg:text-[64px]">{a.title}</h2>
+          <h1 className="mt-3 text-[40px] font-semibold leading-[1.1] tracking-[-0.015em] sm:text-[60px] lg:text-[68px]">{a.title}</h1>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mx-auto mt-5 max-w-3xl text-center text-[19px] leading-[1.75] text-brand-apricot/85 sm:text-[21px]">
@@ -116,7 +118,7 @@ export function AlmaMater({ c }: { c: C }) {
         {/* history */}
         <div className="mt-20 sm:mt-28">
           <Reveal className="flex items-end justify-between gap-6">
-            <h3 className="text-[30px] font-semibold tracking-[-0.01em] sm:text-[40px]">{a.historyTitle}</h3>
+            <h2 className="text-[30px] font-semibold tracking-[-0.01em] sm:text-[40px]">{a.historyTitle}</h2>
             <div className="hidden gap-2 sm:flex">
               <button type="button" onClick={() => slide(-1)} disabled={edge.start} aria-label={a.prev} className={arrow}>
                 <ChevronLeft className="h-5 w-5" />
@@ -164,7 +166,7 @@ export function AlmaMater({ c }: { c: C }) {
         {/* gallery */}
         <div className="mt-20 sm:mt-28">
           <Reveal className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h3 className="text-[30px] font-semibold tracking-[-0.01em] sm:text-[40px]">{a.galleryTitle}</h3>
+            <h2 className="text-[30px] font-semibold tracking-[-0.01em] sm:text-[40px]">{a.galleryTitle}</h2>
             <p className="text-[15px] text-brand-apricot/55">{a.galleryHint}</p>
           </Reveal>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-6">
@@ -200,7 +202,7 @@ export function AlmaMater({ c }: { c: C }) {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="text-[15px] font-semibold text-brand-gold">{a.anthem.eyebrow}</div>
-            <h3 className="mt-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] sm:text-[44px]">{a.anthem.title}</h3>
+            <h2 className="mt-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] sm:text-[44px]">{a.anthem.title}</h2>
             <p className="mt-4 text-[18px] leading-[1.75] text-brand-apricot/80">{a.anthem.d}</p>
             <p className="mt-3 text-[15px] text-brand-apricot/55">{a.anthem.meta}</p>
           </Reveal>

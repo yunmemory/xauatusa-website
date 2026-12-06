@@ -3,7 +3,7 @@ import { ArrowUpRight, CalendarDays, ChevronRight, Clock, Mail, MapPin, Video } 
 import { content, EMAIL } from '@/content'
 import { Reveal, Twinkles } from '@/fx'
 import { Lightbox, Player } from '@/media'
-import { Heading } from '@/ui'
+import { asset, href } from '@/site'
 import groupFlag from '@/assets/founding/group-flag.webp'
 import opening from '@/assets/founding/opening.webp'
 import remarks from '@/assets/founding/remarks.webp'
@@ -14,7 +14,6 @@ import presidentPoster from '@/assets/founding/president-poster.webp'
 
 type C = (typeof content)['zh']
 
-const MEDIA = `${import.meta.env.BASE_URL}media/`
 const FACT_ICONS = [Clock, MapPin, Video]
 /** Order matches `founding.gallery` captions. */
 const PHOTOS: { src: string; cell: string }[] = [
@@ -29,18 +28,14 @@ const PHOTOS: { src: string; cell: string }[] = [
 /* Founding ceremony recap                                             */
 /* ------------------------------------------------------------------ */
 
+/** The full recap. On its own page the dark band above carries the title and the lead. */
 export function Founding({ c }: { c: C }) {
   const f = c.founding
   const [open, setOpen] = useState<number | null>(null)
   return (
-    <section id="founding" className="bg-brand-ivory py-24 sm:py-36">
+    <section id="founding" className="bg-brand-ivory pb-24 pt-10 sm:pb-36 sm:pt-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Heading eyebrow={f.eyebrow} title={f.title} center />
-        <Reveal delay={0.1}>
-          <p className="mx-auto mt-5 max-w-3xl text-center text-[19px] leading-[1.75] text-brand-deep sm:text-[21px]">{f.lead}</p>
-        </Reveal>
-
-        <Reveal className="mt-12 sm:mt-16">
+        <Reveal>
           <figure className="relative overflow-hidden rounded-[28px] bg-brand-apricot sm:rounded-[40px]">
             <img src={groupFlag} alt={f.leadPhoto} width={1800} height={1020} className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-6 pb-5 pt-16 text-[15px] text-white/90 sm:px-9 sm:pb-7 sm:text-[17px]">
@@ -92,7 +87,7 @@ export function Founding({ c }: { c: C }) {
               ))}
             </ol>
             <p className="mt-4 text-[15px] text-brand-stone">{f.resolutionsNote}</p>
-            <a href="#team" className="group mt-5 inline-flex items-center gap-1 text-[17px] font-medium text-brand transition-colors hover:text-brand-deep">
+            <a href={href('team')} className="group mt-5 inline-flex items-center gap-1 text-[17px] font-medium text-brand transition-colors hover:text-brand-deep">
               {f.teamLink}
               <ChevronRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
@@ -103,7 +98,7 @@ export function Founding({ c }: { c: C }) {
           <div className="night relative overflow-hidden rounded-[28px] p-5 text-brand-ivory sm:rounded-[40px] sm:p-10 lg:p-12">
             <Twinkles count={40} />
             <div className="relative grid items-center gap-7 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
-              <Player src={`${MEDIA}president-message.mp4`} poster={presidentPoster} title={f.video.title} playLabel={f.play} ratio="15 / 8" />
+              <Player src={asset('media/president-message.mp4')} poster={presidentPoster} title={f.video.title} playLabel={f.play} ratio="15 / 8" />
               <div className="px-1 pb-2 sm:px-0">
                 <h3 className="text-[28px] font-semibold leading-[1.15] tracking-[-0.01em] sm:text-[38px]">{f.greetingsTitle}</h3>
                 <p className="mt-4 text-[17px] leading-[1.75] text-brand-apricot/80 sm:text-[18px]">{f.greetings}</p>
@@ -177,14 +172,9 @@ export function Team({ c }: { c: C }) {
   const card = 'h-full rounded-[28px] p-7 sm:p-9'
   const role = 'text-[15px] font-semibold'
   return (
-    <section id="team" className="bg-white py-24 sm:py-36">
+    <section id="team" className="bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Heading eyebrow={t.eyebrow} title={t.title} center />
-        <Reveal delay={0.1}>
-          <p className="mx-auto mt-5 max-w-2xl text-center text-[19px] leading-[1.7] text-brand-deep sm:text-[21px]">{t.lead}</p>
-        </Reveal>
-
-        <div className="mt-12 grid gap-4 sm:mt-16 sm:gap-5 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
           <Reveal className="h-full md:order-1">
             <div className={`${card} bg-brand-ivory`}>
               <div className={`${role} text-brand`}>{honorary.role}</div>
@@ -252,10 +242,9 @@ export function Events({ c }: { c: C }) {
   const e = c.events
   const propose = `mailto:${EMAIL}?subject=${encodeURIComponent(e.mailSubject)}`
   return (
-    <section id="events" className="bg-brand-ivory py-24 sm:py-36">
+    <section id="events" className="bg-brand-ivory py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Heading eyebrow={e.eyebrow} title={e.title} />
-        <div className="mt-12 grid gap-5 sm:mt-16 lg:grid-cols-2">
+        <div className="grid gap-5 lg:grid-cols-2">
           <Reveal className="h-full">
             <div className="card-soft flex h-full flex-col rounded-[28px] bg-white p-8 sm:p-10">
               <h3 className="flex items-center gap-2.5 text-[15px] font-semibold text-brand">
@@ -284,7 +273,7 @@ export function Events({ c }: { c: C }) {
               <ul className="mt-6 space-y-6">
                 {e.list.map((ev) => (
                   <li key={ev.title}>
-                    <a href={ev.href} className="group flex flex-col gap-4 sm:flex-row sm:gap-7">
+                    <a href={href(ev.page)} className="group flex flex-col gap-4 sm:flex-row sm:gap-7">
                       <div className="flex-none">
                         <div className="text-[14px] font-semibold tabular-nums text-brand-gold">{ev.year}</div>
                         <div className="text-gradient text-[40px] font-bold leading-none tracking-[-0.03em] tabular-nums sm:text-[52px]">{ev.day}</div>
