@@ -205,7 +205,7 @@ export function Team({ c }: { c: C }) {
         <Reveal className="mt-4 sm:mt-5">
           <div className={`${card} bg-brand-apricot/45`}>
             <div className={`${role} text-brand`}>{vps.role}</div>
-            <ul className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 lg:grid-cols-6">
+            <ul className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 lg:grid-cols-4">
               {vps.people.map((p) => (
                 <li key={p.n}>
                   <Person p={p} />
