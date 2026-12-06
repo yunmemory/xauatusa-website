@@ -1,6 +1,6 @@
 export type Lang = 'zh' | 'en'
 /** Every page of the site. Paths live in site.tsx. */
-export type PageId = 'home' | 'about' | 'team' | 'events' | 'founding' | 'alma' | 'join' | 'notFound'
+export type PageId = 'home' | 'about' | 'team' | 'news' | 'events' | 'founding' | 'alma' | 'join' | 'notFound'
 
 export const EMAIL = 'info@xauatusa.org'
 
@@ -13,6 +13,7 @@ const zh = {
   nav: [
     { page: 'about', label: '关于' },
     { page: 'team', label: '组织架构' },
+    { page: 'news', label: '动态' },
     { page: 'events', label: '活动' },
     { page: 'alma', label: '母校' },
     { page: 'join', label: '加入我们' },
@@ -23,6 +24,7 @@ const zh = {
     home: '西安建筑科技大学美国校友会',
     about: '关于我们',
     team: '组织架构',
+    news: '动态',
     events: '活动',
     founding: '成立大会',
     alma: '我们的母校',
@@ -81,12 +83,23 @@ const zh = {
     close: '关闭',
     teamLink: '查看第一届领导成员',
     pageTitle: '成立大会',
+    newsLink: '阅读新闻稿',
     pageEyebrow: '2026 年 12 月 5 日 · 纽约法拉盛',
   },
+  news: {
+    eyebrow: 'News',
+    title: '动态',
+    lead: '校友会的新闻和活动报道。',
+    latest: '最新动态',
+    all: '全部动态',
+    read: '阅读全文',
+    source: '稿件来源',
+    copy: '复制链接',
+    copied: '链接已复制',
+    related: { founding: '成立大会回顾：议程、十二项决议、祝贺视频和照片' } as Partial<Record<PageId, string>>,
+    chineseOnly: '',
+  },
   home: {
-    foundingEyebrow: '2026 年 12 月 5 日 · 纽约',
-    foundingBody: '各地校友线下线上同聚，审议通过章程和十二项决议，确认第一届创会领导成员。母校赵祥模校长发来视频祝贺。',
-    foundingCta: '看成立大会回顾',
     exploreTitle: '了解校友会',
     explore: [
       { page: 'about', t: '关于我们', d: '我们是谁、做什么：宗旨、会徽释义、筹备历程和章程。' },
@@ -282,6 +295,7 @@ const en: Content = {
   nav: [
     { page: 'about', label: 'About' },
     { page: 'team', label: 'Leadership' },
+    { page: 'news', label: 'News' },
     { page: 'events', label: 'Events' },
     { page: 'alma', label: 'XAUAT' },
     { page: 'join', label: 'Join' },
@@ -292,6 +306,7 @@ const en: Content = {
     home: 'XAUAT U.S. Alumni Association',
     about: 'About us',
     team: 'Leadership',
+    news: 'News',
     events: 'Events',
     founding: 'Founding meeting',
     alma: 'Our alma mater',
@@ -350,12 +365,23 @@ const en: Content = {
     close: 'Close',
     teamLink: 'See the first leadership team',
     pageTitle: 'Founding meeting',
+    newsLink: 'Read the news article',
     pageEyebrow: 'December 5, 2026 · Flushing, New York',
   },
+  news: {
+    eyebrow: 'News',
+    title: 'News',
+    lead: 'News and event reports from the association.',
+    latest: 'Latest news',
+    all: 'All news',
+    read: 'Read the article',
+    source: 'Source',
+    copy: 'Copy link',
+    copied: 'Link copied',
+    related: { founding: 'Founding meeting recap: agenda, the twelve resolutions, the video greeting and photos' },
+    chineseOnly: 'This article is available in Chinese only.',
+  },
   home: {
-    foundingEyebrow: 'December 5, 2026 · New York',
-    foundingBody: 'Alumni met in person and online, adopted the bylaws and twelve resolutions, and confirmed the first founding leadership team. President Zhao Xiangmo of XAUAT sent a video greeting.',
-    foundingCta: 'See the founding recap',
     exploreTitle: 'Get to know us',
     explore: [
       { page: 'about', t: 'About us', d: 'Who we are and what we do: mission, emblem, our story so far, and the bylaws.' },

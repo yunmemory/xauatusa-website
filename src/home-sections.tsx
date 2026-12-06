@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ChevronRight, Mail } from 'lucide-react'
 import seal from '@/assets/seal-hd.webp'
-import groupFlag from '@/assets/founding/group-flag.webp'
 import opening from '@/assets/founding/opening.webp'
 import certificate from '@/assets/founding/certificate.webp'
 import gate1956 from '@/assets/alma/gate-1956.webp'
@@ -58,45 +57,6 @@ export function Statement({ c, isZh }: { c: C; isZh: boolean }) {
             byWord={!isZh}
           />
         </p>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* The founding, in one picture and a paragraph                        */
-/* ------------------------------------------------------------------ */
-
-export function FoundingTeaser({ c }: { c: C }) {
-  const h = c.home
-  return (
-    <section className="bg-brand-ivory py-20 sm:py-32">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-        <Reveal>
-          <a href={href('founding')} className="group block overflow-hidden rounded-[28px] bg-brand-apricot sm:rounded-[36px]">
-            <img
-              src={groupFlag}
-              alt={c.founding.leadPhoto}
-              width={1800}
-              height={1020}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.03] sm:aspect-[16/11]"
-            />
-          </a>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <div className="text-[15px] font-semibold text-brand">{h.foundingEyebrow}</div>
-          <h2 className="mt-3 text-[40px] font-semibold leading-[1.1] tracking-[-0.015em] text-brand-ink sm:text-[56px]">{c.founding.title}</h2>
-          <p className="mt-5 text-[18px] leading-[1.8] text-brand-ink/75 sm:text-[19px]">{h.foundingBody}</p>
-          <a
-            href={href('founding')}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-[17px] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(156,104,69,0.7)] transition-[background-color,transform] duration-200 hover:bg-brand-deep active:scale-[0.97]"
-          >
-            {h.foundingCta}
-            <ChevronRight className="h-5 w-5" />
-          </a>
-        </Reveal>
       </div>
     </section>
   )

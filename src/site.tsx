@@ -18,6 +18,7 @@ const PATHS: Record<PageId, string> = {
   home: '',
   about: 'about/',
   team: 'team/',
+  news: 'news/',
   events: 'events/',
   founding: 'events/founding/',
   alma: 'alma/',
@@ -34,11 +35,15 @@ const PATHS: Record<PageId, string> = {
 const RELATIVE = import.meta.env.BASE_URL === './'
 const ROOT = RELATIVE ? (document.documentElement.dataset.root ?? '') : import.meta.env.BASE_URL
 
-export function href(page: PageId, hash?: string) {
-  let path = PATHS[page]
+function link(path: string, hash?: string) {
   if (RELATIVE && (path === '' || path.endsWith('/'))) path += 'index.html'
   return ROOT + path + (hash ? `#${hash}` : '')
 }
+
+export const href = (page: PageId, hash?: string) => link(PATHS[page], hash)
+
+/** A news article's own page. */
+export const articleHref = (slug: string) => link(`news/${slug}/`)
 
 /** A file from public/, e.g. asset('media/film.mp4'). */
 export const asset = (path: string) => ROOT + path
@@ -65,7 +70,7 @@ function initialLang(): Lang {
 /** The page a nav item lights up for: an event's own page counts as Events. */
 const SECTION_OF: Partial<Record<PageId, PageId>> = { founding: 'events' }
 
-function Layout({ page, children }: { page: PageId; children: (c: C, isZh: boolean) => ReactNode }) {
+function Layout({ page, title, children }: { page: PageId; title?: (isZh: boolean) => string; children: (c: C, isZh: boolean) => ReactNode }) {
   const [lang, setLang] = useState<Lang>(initialLang)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -79,13 +84,13 @@ function Layout({ page, children }: { page: PageId; children: (c: C, isZh: boole
 
   useEffect(() => {
     document.documentElement.lang = isZh ? 'zh-CN' : 'en'
-    document.title = page === 'home' ? `${c.nameFull} · ${c.nameEn}` : `${c.pageTitles[page]} · ${c.nameShort}`
+    document.title = page === 'home' ? `${c.nameFull} · ${c.nameEn}` : `${title ? title(isZh) : c.pageTitles[page]} · ${c.nameShort}`
     try {
       localStorage.setItem('lang', lang)
     } catch {
       /* storage unavailable */
     }
-  }, [lang, isZh, page, c])
+  }, [lang, isZh, page, c, title])
 
   // Over any dark band (marked data-dark) the header turns light-on-dark, so it never sits pale on navy.
   useEffect(() => {
@@ -139,7 +144,7 @@ function Layout({ page, children }: { page: PageId; children: (c: C, isZh: boole
               <img src={seal} alt="" className="h-8 w-8" width={32} height={32} />
               <span className={`text-[16px] font-semibold tracking-[-0.01em] transition-colors duration-300 ${dark ? 'text-brand-ivory' : 'text-brand-ink'}`}>{c.nameShort}</span>
             </a>
-            <nav className="hidden items-center gap-6 md:flex lg:gap-7">
+            <nav className="hidden items-center gap-4 whitespace-nowrap md:flex min-[900px]:gap-6 lg:gap-7">
               {c.nav.map((n) => {
                 const on = n.page === current
                 if (n.page === 'join') {
@@ -311,10 +316,13 @@ export function PageHead({
 /* Boot one page                                                       */
 /* ------------------------------------------------------------------ */
 
-export function mount(page: PageId, render: (c: C, isZh: boolean) => ReactNode) {
+/** title: for pages whose name is not fixed, such as a news article (it then highlights `page` in the nav). */
+export function mount(page: PageId, render: (c: C, isZh: boolean) => ReactNode, title?: (isZh: boolean) => string) {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <Layout page={page}>{render}</Layout>
+      <Layout page={page} title={title}>
+        {render}
+      </Layout>
     </StrictMode>,
   )
 }

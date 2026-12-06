@@ -3,3 +3,6 @@ dist
 .parcel-cache
 bundle.html
 dist-preview
+
+# article pages are written by vite.config.ts from content/news/*.json
+/news/*/

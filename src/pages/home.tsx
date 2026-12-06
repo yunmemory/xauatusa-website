@@ -1,6 +1,7 @@
 import type { PageId } from '@/content'
 import { HeroGate } from '@/hero'
-import { Explore, FoundingTeaser, JoinBand, Statement } from '@/home-sections'
+import { Explore, JoinBand, Statement } from '@/home-sections'
+import { LatestNews } from '@/news-sections'
 import { href, mount } from '@/site'
 
 // Links shared while the site was one long page point at its #sections; send them to the page that has them now.
@@ -25,7 +26,7 @@ if (moved) {
     <>
       <HeroGate c={c} isZh={isZh} />
       <Statement c={c} isZh={isZh} />
-      <FoundingTeaser c={c} />
+      <LatestNews c={c} isZh={isZh} />
       <Explore c={c} />
       <JoinBand c={c} />
     </>
