@@ -1,0 +1,1 @@
+import{S as e,a as t,t as n}from"./site-CSVZJWTk.js";import{r}from"./news-sections-Tfa9U5-V.js";var i=e();t(`news`,(e,t)=>(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(n,{eyebrow:e.news.eyebrow,title:e.news.title,lead:e.news.lead}),(0,i.jsx)(r,{c:e,isZh:t})]}));

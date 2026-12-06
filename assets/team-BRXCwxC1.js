@@ -1,1 +1,0 @@
-import{i as e,t,x as n}from"./site-R2l6bg5W.js";import{r}from"./official-B_sMvUqf.js";var i=n();e(`team`,e=>(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(t,{eyebrow:e.team.eyebrow,title:e.team.title,lead:e.team.lead}),(0,i.jsx)(r,{c:e})]}));

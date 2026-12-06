@@ -1,0 +1,1 @@
+var e=`/assets/opening-9JF401Vq.webp`,t=`/assets/certificate-DgqgD_uf.webp`;export{e as n,t};
