@@ -5,7 +5,13 @@ import { asset } from '@/site'
  * News articles live in content/news/<slug>.json, their pictures in public/news/<slug>/.
  * Adding a file there is all it takes: the list, the home page and the article's own page pick it up.
  */
-export type Block = { p: string } | { img: string; w: number; h: number; alt: string; caption: string }
+export type Picture = { img: string; w: number; h: number; alt: string }
+export type Block =
+  | { p: string }
+  /** one picture; narrow keeps an upright picture from filling the whole column */
+  | (Picture & { caption: string; narrow?: boolean })
+  /** two pictures side by side under one caption */
+  | { pair: [Picture, Picture]; caption: string }
 export type ArticleText = { title: string; summary: string; source: string; body: Block[] }
 export type Article = {
   slug: string

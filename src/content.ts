@@ -49,7 +49,7 @@ const zh = {
   founding: {
     eyebrow: 'Founded',
     title: '正式成立',
-    lead: '2026 年 12 月 5 日，西安建筑科技大学美国校友会成立大会暨 2026 年全体会议在纽约法拉盛举行，各地校友通过线上同步参加。',
+    lead: '2026 年 12 月 5 日，西安建筑科技大学美国校友会成立大会暨 2026 年全体会议在纽约法拉盛举行，美国和海内外各地校友在线参加。',
     leadPhoto: '到场校友手持母校校旗合影',
     facts: [
       { k: '时间', v: '2026 年 12 月 5 日', s: '星期六，美国东部时间下午 5 点' },
@@ -75,7 +75,7 @@ const zh = {
     ],
     resolutionsNote: '决议文件此前已发送至全体在美校友审议。',
     greetingsTitle: '来自母校的祝贺',
-    greetings: '母校校长、校友总会会长赵祥模为成立大会发来视频祝贺。加拿大校友会会长荆立军到场致辞。',
+    greetings: '母校校长、校友总会会长赵祥模发来视频祝贺。他说，今年是母校办学 130 年、并校 70 周年，美国校友会的成立标志着学校校友工作在国际化道路上迈出了新的步伐，希望校友会建设成为在美校友的温馨家园。加拿大校友会会长荆立军专程从多伦多驱车到场致辞，期待两国校友会携手推动北美校友网络的建设。',
     play: '播放',
     video: { title: '赵祥模校长的祝贺', meta: '4 分 05 秒' },
     galleryTitle: '大会现场',
@@ -123,12 +123,12 @@ const zh = {
     ],
     body: [
       '西安建筑科技大学美国校友会由在美校友自发发起，从一个美国校友微信群发展而来，2026 年 12 月 5 日在纽约正式成立。目前已登记校友一百余名，分布在纽约、波士顿、洛杉矶、旧金山、西雅图、达拉斯、夏威夷等地。我们希望把散居全美的建大人重新联系起来：彼此照应，提携后辈，也为母校的发展尽一份力。',
-      '校友会面向全美国的建大校友，正在推进法人注册，目标是在纽约州登记为独立的会员制非营利组织。会员不缴强制会费，捐赠完全自愿。',
+      '校友会面向全美国的建大校友，正在推进法人注册，目标是在纽约州登记为独立的会员制非营利组织。在美校友自动成为会员，国内及其他国家和地区的校友、留学生可以申请成为全球会员。校友会不收会员费，依靠校友和社会各界自愿捐赠发展，捐赠资金不用于餐饮。',
     ],
     stats: [
       { value: '100+', label: '位在美校友已登记' },
       { value: '全美', label: '覆盖范围，按地区组织聚会' },
-      { value: '0', label: '强制会费，捐赠完全自愿' },
+      { value: '0', label: '会员费，捐赠完全自愿' },
       { value: '2026', label: '创会之年' },
     ],
   },
@@ -266,10 +266,10 @@ const zh = {
   join: {
     eyebrow: 'Join Us',
     title: '欢迎每一位建大人',
-    who: '西安建筑科技大学及其前身院校的校友、华清学院毕业生，以及曾在建大学习、进修、访学或任教的朋友，只要在美国生活、学习或工作，都欢迎加入。',
+    who: '西安建筑科技大学及其前身院校的校友、华清学院毕业生，以及曾在建大学习、进修、访学或任教的朋友，只要在美国生活、学习或工作，都欢迎加入。不在美国的校友和留学生，可以申请成为全球会员。校友会不收会员费。',
     steps: [
       { t: '写信给我们', d: `发邮件到 ${EMAIL}，写上姓名、入学年份、专业和所在城市。` },
-      { t: '核验身份', d: '筹备组确认后，会邀请你加入美国校友微信群。' },
+      { t: '核验身份', d: '秘书处确认后，会邀请你加入美国校友微信群。' },
       { t: '登记名册', d: '留下联系方式，就能收到所在地区的聚会和活动通知。' },
     ],
     cta: '发邮件申请加入',
@@ -331,7 +331,7 @@ const en: Content = {
   founding: {
     eyebrow: 'Founded',
     title: 'Officially founded',
-    lead: 'On December 5, 2026, the XAUAT U.S. Alumni Association held its founding ceremony and 2026 general meeting in Flushing, New York, with alumni across the country joining online.',
+    lead: 'On December 5, 2026, the XAUAT U.S. Alumni Association held its founding ceremony and 2026 general meeting in Flushing, New York, with alumni across the United States, in China and elsewhere joining online.',
     leadPhoto: 'Alumni at the ceremony with the university flag',
     facts: [
       { k: 'Date', v: 'December 5, 2026', s: 'Saturday, 5:00 PM U.S. Eastern Time' },
@@ -357,7 +357,7 @@ const en: Content = {
     ],
     resolutionsNote: 'The resolutions were sent to all alumni in the U.S. for review beforehand.',
     greetingsTitle: 'Greetings from the university',
-    greetings: 'Zhao Xiangmo, President of XAUAT and of its Alumni Association, sent a video message for the ceremony. Jing Lijun, president of the XAUAT alumni association in Canada, spoke in person.',
+    greetings: 'Zhao Xiangmo, President of XAUAT and of its Alumni Association, sent a video message. This year, he said, marks 130 years of the university’s history and the 70th anniversary of the merger that formed it; the founding of the U.S. Alumni Association is a new step in taking the university’s alumni work international, and he hoped it would become a warm home for alumni in the United States. Jing Lijun, president of the XAUAT alumni association in Canada, drove from Toronto to speak in person, and looked forward to the two associations building up the North American alumni network together.',
     play: 'Play',
     video: { title: 'Message from President Zhao Xiangmo', meta: '4 min 05 s · In Chinese' },
     galleryTitle: 'At the ceremony',
@@ -405,12 +405,12 @@ const en: Content = {
     ],
     body: [
       'The XAUAT U.S. Alumni Association was started by alumni living in the United States and grew out of a WeChat group for XAUAT graduates here. It was officially founded in New York on December 5, 2026. More than a hundred alumni have registered so far, in New York, Boston, Los Angeles, San Francisco, Seattle, Dallas, Hawaii and beyond. Our aim is to reconnect alumni scattered across the country: to look out for one another, support those who come after us, and give back to our university.',
-      'The association serves XAUAT alumni nationwide and is working toward incorporation in New York State as an independent, membership-based nonprofit. Membership carries no mandatory dues; all giving is voluntary.',
+      'The association serves XAUAT alumni nationwide and is working toward incorporation in New York State as an independent, membership-based nonprofit. Alumni in the United States are members automatically; alumni and students in China and in other countries and regions may apply to become global members. There is no membership fee: the association relies on voluntary donations from alumni and the wider community, and donated funds are not spent on meals.',
     ],
     stats: [
       { value: '100+', label: 'alumni registered so far' },
       { value: 'Nationwide', label: 'with regional gatherings' },
-      { value: '$0', label: 'mandatory dues — giving is voluntary' },
+      { value: '$0', label: 'membership fee — giving is voluntary' },
       { value: '2026', label: 'year of founding' },
     ],
   },
@@ -548,10 +548,10 @@ const en: Content = {
   join: {
     eyebrow: 'Join Us',
     title: 'Every XAUAT alum is welcome',
-    who: 'Graduates of XAUAT and its predecessor institutions, Huaqing College graduates, and anyone who has studied, trained, visited or taught at XAUAT — if you live, study or work in the U.S., you are welcome.',
+    who: 'Graduates of XAUAT and its predecessor institutions, Huaqing College graduates, and anyone who has studied, trained, visited or taught at XAUAT — if you live, study or work in the U.S., you are welcome. Alumni and students outside the U.S. may apply to become global members. There is no membership fee.',
     steps: [
       { t: 'Write to us', d: `Email ${EMAIL} with your name, year of entry, major and city.` },
-      { t: 'Verification', d: 'Once confirmed, the committee will invite you to our U.S. alumni WeChat group.' },
+      { t: 'Verification', d: 'Once confirmed, the secretariat will invite you to our U.S. alumni WeChat group.' },
       { t: 'Join the directory', d: 'Leave your contact details to hear about gatherings and events near you.' },
     ],
     cta: 'Email to join',

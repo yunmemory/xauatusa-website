@@ -205,17 +205,24 @@ export function ArticlePage({ a, c, isZh }: { a: Article; c: C; isZh: boolean })
             }
             const eager = firstImage
             firstImage = false
+            const pictures = 'pair' in b ? b.pair : [b]
+            const narrow = 'narrow' in b && b.narrow
             return (
               <figure key={i} className="my-8 sm:my-10">
-                <img
-                  src={imageOf(a, b.img)}
-                  alt={b.alt}
-                  width={b.w}
-                  height={b.h}
-                  loading={eager ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className="h-auto w-full rounded-[14px] bg-brand-apricot/50"
-                />
+                <div className={'pair' in b ? 'grid grid-cols-2 gap-1.5 sm:gap-2' : narrow ? 'mx-auto w-[76%] sm:w-[62%]' : undefined}>
+                  {pictures.map((pic) => (
+                    <img
+                      key={pic.img}
+                      src={imageOf(a, pic.img)}
+                      alt={pic.alt}
+                      width={pic.w}
+                      height={pic.h}
+                      loading={eager ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="h-auto w-full rounded-[14px] bg-brand-apricot/50"
+                    />
+                  ))}
+                </div>
                 <figcaption className="mt-3 text-center text-[14px] leading-[1.6] text-brand-stone">{b.caption}</figcaption>
               </figure>
             )
