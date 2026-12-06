@@ -106,6 +106,120 @@
   }
 }
 
+/* ---- hero: the west gate photograph ----
+   The photo box is as wide as the viewport (or 84% of its height on tall screens, so the arches stay legible on phones).
+   --base is where the foot of the wall sits; everything else is placed from it.
+   0.36745 = (foot of wall at 74.5% of the photo height) / (photo aspect 2.0275). */
+.gate-hero {
+  --wp: max(100vw, 84svh);
+  --base: 66svh;
+  --zk: 1.9; /* how far the walk pushes in: 1 + zk at the end */
+}
+@media (max-aspect-ratio: 1/1) {
+  .gate-hero {
+    /* upright screens: crop to the arches and the lettering, and sit higher to leave room for the title */
+    --wp: max(100vw, 105svh);
+    --base: 43svh;
+    --zk: 2.7;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .gate-hero {
+    --base: 60svh;
+  }
+}
+.gate-stage {
+  --t: 0;
+  --zp: 0;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--base) - 0.36745 * var(--wp));
+  width: var(--wp);
+  aspect-ratio: 4795 / 2365;
+  /* scale about the third arch, and carry it to the middle of the screen as the walk goes on */
+  transform-origin: 55.45% 66%;
+  transform: translate(-50%, 0) translate(calc(var(--t) * -0.0545 * var(--wp)), calc(var(--t) * (50svh - var(--base) + 0.0419 * var(--wp)))) scale(calc(1 + var(--zk) * var(--zp)));
+  will-change: transform;
+}
+.gate-photo {
+  object-fit: cover;
+  /* feather the top edge into the sky gradient behind */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 1%, #000 13%, #000 90%, transparent 99.5%);
+  mask-image: linear-gradient(to bottom, transparent 1%, #000 13%, #000 90%, transparent 99.5%);
+}
+/* The photograph's own sky and paving, carried on past its edges. Colours are sampled from the first and last rows. */
+.gate-sky {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: 86%;
+  height: 220%;
+}
+.gate-sky-day {
+  background: linear-gradient(to bottom, #0e3672 0%, #154686 55%, #1d5a9d 93.6%, #2f64a5 100%);
+}
+.gate-sky-night {
+  background: linear-gradient(to bottom, #050a1a 0%, #070e22 55%, #0c1735 93.6%, #152345 100%);
+}
+.gate-ground {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  top: 88%;
+  height: 260%;
+}
+.gate-ground-day {
+  background: linear-gradient(to bottom, #bab8ae 0%, #b0ada4 3.5%, #a6a69e 4.6%, #6d7074 30%, #2a3145 100%);
+}
+.gate-ground-night {
+  background: linear-gradient(to bottom, #182037 0%, #141d32 3.5%, #131b2f 4.6%, #0b1226 32%);
+}
+.gate-breathe {
+  animation: gate-breathe 26s ease-in-out infinite alternate;
+  transform-origin: 50% 70%;
+}
+.gate-stars {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: -36%;
+  height: 52%;
+}
+.gate-veil {
+  background: linear-gradient(to bottom, transparent calc(var(--base) - 5svh), rgba(11, 18, 38, 0.86) calc(var(--base) + 9svh), #0b1226 calc(var(--base) + 20svh));
+}
+.gate-title {
+  bottom: max(52px, 7svh);
+}
+.gate-caption {
+  bottom: 10svh;
+  text-wrap: balance;
+}
+@media (max-aspect-ratio: 1/1) {
+  .gate-caption {
+    bottom: 17svh;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .gate-title {
+    bottom: auto;
+    top: calc(var(--base) + 6svh);
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .gate-title {
+    bottom: 18px;
+  }
+}
+@keyframes gate-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.025);
+  }
+}
+
 @keyframes twinkle {
   0%,
   100% {
