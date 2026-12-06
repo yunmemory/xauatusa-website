@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { content } from '@/content'
-import { EASE, Reveal, Twinkles } from '@/fx'
+import { Reveal, Twinkles } from '@/fx'
+import { Lightbox, Player } from '@/media'
 import filmPoster from '@/assets/alma/film-poster.webp'
 import anthemPoster from '@/assets/alma/anthem-poster.webp'
 import gate1956 from '@/assets/alma/gate-1956.webp'
@@ -31,50 +31,6 @@ const GALLERY: { src: string; cell: string }[] = [
   { src: oldBuilding, cell: 'col-span-2 aspect-[16/7] lg:col-span-4 lg:aspect-auto' },
   { src: caotangWide, cell: 'col-span-2 aspect-[16/7] lg:col-span-6 lg:aspect-[16/5]' },
 ]
-
-function Player({ src, poster, title, playLabel, ratio }: { src: string; poster: string; title: string; playLabel: string; ratio: string }) {
-  const ref = useRef<HTMLVideoElement>(null)
-  const [started, setStarted] = useState(false)
-  return (
-    <div
-      className="relative overflow-hidden rounded-[24px] bg-black shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)] ring-1 ring-white/10 sm:rounded-[36px]"
-      style={{ aspectRatio: ratio }}
-    >
-      <video
-        ref={ref}
-        src={src}
-        poster={poster}
-        preload="none"
-        playsInline
-        controls={started}
-        aria-label={title}
-        onPlay={(e) => {
-          setStarted(true)
-          const me = e.currentTarget
-          document.querySelectorAll('video').forEach((v) => {
-            if (v !== me) v.pause()
-          })
-        }}
-        className="h-full w-full object-contain"
-      />
-      {!started && (
-        <button
-          type="button"
-          onClick={() => {
-            setStarted(true)
-            void ref.current?.play()
-          }}
-          aria-label={`${playLabel}: ${title}`}
-          className="group absolute inset-0 flex items-center justify-center bg-black/20 transition-colors duration-500 hover:bg-black/5"
-        >
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-brand-ink shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur transition-transform duration-500 group-hover:scale-110 sm:h-20 sm:w-20">
-            <Play className="ml-1 h-7 w-7 sm:h-8 sm:w-8" fill="currentColor" strokeWidth={0} />
-          </span>
-        </button>
-      )}
-    </div>
-  )
-}
 
 function Origin({ place, name }: { place: string; name: string }) {
   return (
@@ -108,21 +64,6 @@ export function AlmaMater({ c }: { c: C }) {
       window.removeEventListener('resize', measure)
     }
   }, [])
-
-  useEffect(() => {
-    if (open === null) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(null)
-      if (e.key === 'ArrowRight') setOpen((i) => (i === null ? i : (i + 1) % GALLERY.length))
-      if (e.key === 'ArrowLeft') setOpen((i) => (i === null ? i : (i + GALLERY.length - 1) % GALLERY.length))
-    }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [open])
 
   const slide = (dir: 1 | -1) => {
     const el = rail.current
@@ -268,43 +209,7 @@ export function AlmaMater({ c }: { c: C }) {
         <p className="mt-14 text-center text-[14px] text-brand-apricot/45">{a.credit}</p>
       </div>
 
-      <AnimatePresence>
-        {open !== null && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={a.gallery[open]}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            onClick={() => setOpen(null)}
-            className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-10"
-          >
-            <motion.img
-              key={open}
-              src={GALLERY[open].src}
-              alt={a.gallery[open]}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, ease: EASE }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[78svh] max-w-full rounded-2xl object-contain"
-            />
-            <div className="mt-4 text-center text-[16px] text-white/85">{a.gallery[open]}</div>
-            <button
-              type="button"
-              autoFocus
-              onClick={() => setOpen(null)}
-              aria-label={a.close}
-              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30"
-              style={{ top: 'max(16px, env(safe-area-inset-top, 0px))' }}
-            >
-              <X className="h-6 w-6" />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Lightbox items={GALLERY.map((g, i) => ({ src: g.src, caption: a.gallery[i] }))} index={open} onIndex={setOpen} closeLabel={a.close} />
     </section>
   )
 }

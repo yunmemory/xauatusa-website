@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  /* Noto Serif SC Black, subset to the characters of the association's name (SIL OFL 1.1). */
+  font-family: 'XAUAT Display';
+  src: url('./assets/fonts/noto-serif-sc-900-subset.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --background: 36 60% 96%;
@@ -69,6 +78,11 @@
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
   }
+  .glass-night {
+    background: rgba(9, 15, 32, 0.6);
+    -webkit-backdrop-filter: saturate(160%) blur(20px);
+    backdrop-filter: saturate(160%) blur(20px);
+  }
   .night {
     background: radial-gradient(120% 90% at 50% 0%, #24375c 0%, #152038 45%, #0b111f 100%);
   }
@@ -78,9 +92,11 @@
   .card-lift {
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .card-lift:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 2px 4px rgba(40, 29, 19, 0.04), 0 28px 56px -18px rgba(92, 58, 34, 0.28);
+  @media (hover: hover) and (pointer: fine) {
+    .card-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 2px 4px rgba(40, 29, 19, 0.04), 0 28px 56px -18px rgba(92, 58, 34, 0.28);
+    }
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
