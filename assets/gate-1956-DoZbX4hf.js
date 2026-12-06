@@ -1,0 +1,1 @@
+var e=`/assets/gate-1956-Dvx3mGdr.webp`;export{e as t};

@@ -1,0 +1,1 @@
+import{i as e,t,x as n}from"./site-BHJN_FDl.js";import{t as r}from"./official-6Il1RDJc.js";var i=n();e(`events`,e=>(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(t,{eyebrow:e.events.eyebrow,title:e.events.title,lead:e.events.lead}),(0,i.jsx)(r,{c:e})]}));
