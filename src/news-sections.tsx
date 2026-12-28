@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, ChevronRight, Link2 } from 'lucide-react'
-import type { content } from '@/content'
+import type { content, PageId } from '@/content'
 import { Reveal, Twinkles } from '@/fx'
 import { Player } from '@/media'
 import { articles, formatDate, imageOf, linkOf, textOf, type Article } from '@/news'
@@ -96,8 +96,9 @@ export function NewsList({ c, isZh }: { c: C; isZh: boolean }) {
 /* Home page: the newest article, and the two before it                */
 /* ------------------------------------------------------------------ */
 
-export function LatestNews({ c, isZh }: { c: C; isZh: boolean }) {
-  const [first, ...rest] = articles.filter((a) => a.home !== false)
+/** skip: a page already shown in full higher up, so it is not listed a second time */
+export function LatestNews({ c, isZh, skip }: { c: C; isZh: boolean; skip?: PageId }) {
+  const [first, ...rest] = articles.filter((a) => a.home !== false && !(skip && a.page === skip))
   if (!first) return null
   return (
     <section className="bg-brand-ivory py-20 sm:py-32">

@@ -301,3 +301,9 @@
   opacity: 0.4;
   mix-blend-mode: screen;
 }
+/* same sky as the top edge of .night, faded in, so the two sections meet without a line */
+.ny-dusk {
+  background: radial-gradient(120% 400% at 50% 100%, #24375c 0%, #152038 45%, #0b111f 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000);
+  mask-image: linear-gradient(to bottom, transparent, #000);
+}

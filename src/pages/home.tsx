@@ -1,6 +1,7 @@
 import type { PageId } from '@/content'
 import { HeroGate } from '@/hero'
 import { Explore, JoinBand, Statement } from '@/home-sections'
+import { NewYearCard, newYearAtHome } from '@/newyear-card'
 import { LatestNews } from '@/news-sections'
 import { href, mount } from '@/site'
 
@@ -17,6 +18,7 @@ const MOVED: Record<string, [PageId, string?]> = {
   bylaws: ['about', 'bylaws'],
   join: ['join'],
 }
+const newYear = newYearAtHome()
 const moved = MOVED[window.location.hash.slice(1)]
 
 if (moved) {
@@ -24,9 +26,9 @@ if (moved) {
 } else {
   mount('home', (c, isZh) => (
     <>
-      <HeroGate c={c} isZh={isZh} />
+      {newYear ? <NewYearCard c={c} isZh={isZh} home /> : <HeroGate c={c} isZh={isZh} />}
       <Statement c={c} isZh={isZh} />
-      <LatestNews c={c} isZh={isZh} />
+      <LatestNews c={c} isZh={isZh} skip={newYear ? 'newyear' : undefined} />
       <Explore c={c} />
       <JoinBand c={c} />
     </>
