@@ -358,13 +358,14 @@ export function startSpring(canvas: HTMLCanvasElement, o: Options): Spring {
     }
 
     // cranes cross the window, west to east
-    const fly = (p: number, y0: number, rise: number, sc: number, dur: number, at: number) => {
+    /** climb: they gain height all the way, so that they pass over the ram's horn and not behind its face */
+    const fly = (p: number, y0: number, rise: number, sc: number, dur: number, at: number, climb = 0) => {
       const u = ((t - at) / dur + p) % 1
       if (t < at || u < 0) return
       const reach = Math.min(half + 1.4, 11)
       const x = mix(-reach, reach, u)
-      const y = y0 + rise * Math.sin(u * Math.PI) + 0.10 * breathe(p * 9, 1.1)
-      const slope = Math.atan2(rise * Math.PI * Math.cos(u * Math.PI), 2 * reach)
+      const y = y0 + climb * (x - 1.3) + rise * Math.sin(u * Math.PI) + 0.1 * breathe(p * 9, 1.1)
+      const slope = Math.atan2(rise * Math.PI * Math.cos(u * Math.PI) + climb * 2 * reach, 2 * reach)
       const beat = Math.sin(t * 2.5 + p * 20)
       const wing = 0.62 + 0.42 * beat
       const g = { slab: 10, x, y: y + 0.03 * beat, rot: 0.16 + slope, sx: sc, sy: sc }
@@ -374,8 +375,8 @@ export function startSpring(canvas: HTMLCanvasElement, o: Options): Spring {
       turn('wing', wing, 0.05)
     }
     const cs = tall ? 0.62 : 0.76
-    fly(0.3, tall ? 2.9 : 2.5, 0.9, cs, 44, 2.6)
-    fly(0.235, tall ? 2.2 : 1.75, 0.95, cs * 0.74, 44, 2.6)
+    fly(0.3, tall ? 4.45 : 4.2, 0.35, cs, 44, 2.6, 0.27)
+    fly(0.225, tall ? 4.35 : 4.1, 0.35, cs * 0.74, 44, 2.6, 0.27)
     fly(0.80, tall ? 1.2 : 0.55, 0.8, cs * 0.66, 44, 2.6)
 
     // the gate, then the ram on its cloud
