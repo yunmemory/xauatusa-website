@@ -1,6 +1,6 @@
 export type Lang = 'zh' | 'en'
 /** Every page of the site. Paths live in site.tsx. */
-export type PageId = 'home' | 'about' | 'team' | 'news' | 'events' | 'founding' | 'alma' | 'join' | 'newyear' | 'notFound'
+export type PageId = 'home' | 'about' | 'team' | 'news' | 'events' | 'founding' | 'alma' | 'join' | 'newyear' | 'spring' | 'notFound'
 
 export const EMAIL = 'info@xauatusa.org'
 
@@ -30,6 +30,7 @@ const zh = {
     alma: '我们的母校',
     join: '加入我们',
     newyear: '新年快乐',
+    spring: '恭贺新春',
     notFound: '页面不存在',
   } as Record<PageId, string>,
   langSwitch: 'EN',
@@ -126,6 +127,19 @@ const zh = {
     ],
     sign: '西安建筑科技大学美国校友会',
     date: '2027 年元旦',
+  },
+  spring: {
+    title: '恭贺新春',
+    sub: ['西安建筑科技大学美国校友会', '恭祝母校和全球校友羊年大吉'],
+    more: '看新春寄语',
+    greet: '致母校，致海内外建大人：',
+    body: [
+      '过年好！2 月 6 日是正月初一，农历羊年到了。',
+      '很多校友今年又是在异国他乡过年。校友会刚刚成立，最想做到的，就是让大家在这边也有一个说得上话的地方。不管你是刚来的学生，还是在这里安家多年的学长学姐，都是建大人。',
+      '祝母校新的一年蒸蒸日上，祝各位校友和家人身体健康、平平安安。',
+    ],
+    sign: '西安建筑科技大学美国校友会',
+    date: '2027 年春节',
   },
   about: {
     eyebrow: 'About',
@@ -328,6 +342,7 @@ const en: Content = {
     alma: 'Our alma mater',
     join: 'Join us',
     newyear: 'Happy New Year',
+    spring: 'Happy Lunar New Year',
     notFound: 'Page not found',
   },
   langSwitch: '中文',
@@ -424,6 +439,19 @@ const en: Content = {
     ],
     sign: 'XAUAT U.S. Alumni Association',
     date: 'New Year 2027',
+  },
+  spring: {
+    title: 'Happy Lunar New Year',
+    sub: ['From the XAUAT U.S. Alumni Association', 'to our university and alumni everywhere'],
+    more: 'Read our message',
+    greet: 'To our university, and to XAUAT alumni everywhere:',
+    body: [
+      'Happy Lunar New Year! The Year of the Ram begins on February 6.',
+      'Many of us are spending another Spring Festival far from home. Our association is new, and what we want most is for everyone here to have people to talk to. Whether you have just arrived as a student or settled here long ago, you are one of us.',
+      'We wish the university a thriving year, and every alum and family good health and peace.',
+    ],
+    sign: 'XAUAT U.S. Alumni Association',
+    date: 'Spring Festival 2027',
   },
   about: {
     eyebrow: 'About',

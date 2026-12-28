@@ -36,8 +36,17 @@ export type Article = {
 
 const files = import.meta.glob<Article>('../content/news/*.json', { eager: true, import: 'default' })
 
-/** Newest first. */
-export const articles: Article[] = Object.values(files).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+/** Today on the visitor's own calendar, YYYY-MM-DD. */
+const today = (() => {
+  const d = new Date()
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
+})()
+
+/** Newest first, with those whose day has not come yet. */
+export const everyArticle: Article[] = Object.values(files).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+
+/** What the lists show: an item dated in the future appears by itself on its day. */
+export const articles = everyArticle.filter((a) => a.date <= today)
 
 export const textOf = (a: Article, isZh: boolean): ArticleText => (isZh ? a.zh : (a.en ?? a.zh))
 

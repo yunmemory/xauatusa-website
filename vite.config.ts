@@ -14,6 +14,7 @@ const pages: Record<string, string> = {
   alma: "alma/index.html",
   join: "join/index.html",
   newyear: "2027/index.html",
+  spring: "2027/spring/index.html",
   notfound: "404.html",
 };
 

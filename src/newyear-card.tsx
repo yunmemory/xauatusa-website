@@ -29,10 +29,6 @@ function StillCity() {
   )
 }
 
-/** Until this day the card is also the first screen of the home page; from then on the gate at daybreak is back by itself. */
-const HOME_UNTIL = new Date(2027, 0, 16)
-export const newYearAtHome = () => new Date() < HOME_UNTIL
-
 /** The first screen of /2027/ and, over the holidays, of the home page, where the message is a link away. */
 export function NewYearCard({ c, isZh, home = false }: { c: C; isZh: boolean; home?: boolean }) {
   const t = c.newyear
