@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Check, ChevronRight, Link2 } from 'lucide-react'
 import type { content } from '@/content'
 import { Reveal, Twinkles } from '@/fx'
-import { articles, formatDate, imageOf, textOf, type Article } from '@/news'
-import { articleHref, href } from '@/site'
+import { articles, formatDate, imageOf, linkOf, textOf, type Article } from '@/news'
+import { href } from '@/site'
 
 type C = (typeof content)['zh']
 
@@ -14,7 +14,7 @@ type C = (typeof content)['zh']
 function Feature({ a, c, isZh, heading: H = 'h2' }: { a: Article; c: C; isZh: boolean; heading?: 'h2' | 'h3' }) {
   const t = textOf(a, isZh)
   return (
-    <a href={articleHref(a.slug)} className="group grid items-center gap-7 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+    <a href={linkOf(a)} className="group grid items-center gap-7 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
       <div className="overflow-hidden rounded-[24px] bg-brand-apricot sm:rounded-[32px]">
         <img
           src={imageOf(a, a.cover)}
@@ -31,7 +31,7 @@ function Feature({ a, c, isZh, heading: H = 'h2' }: { a: Article; c: C; isZh: bo
         <H className="mt-3 text-[28px] font-semibold leading-[1.25] tracking-[-0.01em] text-brand-ink [text-wrap:balance] sm:text-[36px]">{t.title}</H>
         <p className="mt-4 text-[17px] leading-[1.8] text-brand-ink/70 sm:text-[18px]">{t.summary}</p>
         <span className="mt-6 inline-flex items-center gap-1 text-[17px] font-semibold text-brand transition-colors duration-200 group-hover:text-brand-deep">
-          {c.news.read}
+          {a.page ? c.news.open : c.news.read}
           <ChevronRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
         </span>
       </div>
@@ -42,7 +42,7 @@ function Feature({ a, c, isZh, heading: H = 'h2' }: { a: Article; c: C; isZh: bo
 function Card({ a, isZh }: { a: Article; isZh: boolean }) {
   const t = textOf(a, isZh)
   return (
-    <a href={articleHref(a.slug)} className="group flex h-full flex-col">
+    <a href={linkOf(a)} className="group flex h-full flex-col">
       <div className="overflow-hidden rounded-[20px] bg-brand-apricot">
         <img
           src={imageOf(a, a.cover)}
@@ -129,7 +129,7 @@ export function LatestNews({ c, isZh }: { c: C; isZh: boolean }) {
 /* An article's own page                                               */
 /* ------------------------------------------------------------------ */
 
-function CopyLink({ url, c }: { url: string; c: C }) {
+export function CopyLink({ url, c }: { url: string; c: C }) {
   const [state, setState] = useState<'idle' | 'copied' | 'show'>('idle')
   const copy = async () => {
     try {

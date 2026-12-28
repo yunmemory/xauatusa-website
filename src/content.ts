@@ -1,6 +1,6 @@
 export type Lang = 'zh' | 'en'
 /** Every page of the site. Paths live in site.tsx. */
-export type PageId = 'home' | 'about' | 'team' | 'news' | 'events' | 'founding' | 'alma' | 'join' | 'notFound'
+export type PageId = 'home' | 'about' | 'team' | 'news' | 'events' | 'founding' | 'alma' | 'join' | 'newyear' | 'notFound'
 
 export const EMAIL = 'info@xauatusa.org'
 
@@ -29,6 +29,7 @@ const zh = {
     founding: '成立大会',
     alma: '我们的母校',
     join: '加入我们',
+    newyear: '新年快乐',
     notFound: '页面不存在',
   } as Record<PageId, string>,
   langSwitch: 'EN',
@@ -93,6 +94,7 @@ const zh = {
     latest: '最新动态',
     all: '全部动态',
     read: '阅读全文',
+    open: '打开贺卡',
     source: '稿件来源',
     copy: '复制链接',
     copied: '链接已复制',
@@ -110,6 +112,19 @@ const zh = {
     joinTitle: '欢迎每一位建大人',
     joinBody: '在美国生活、学习或工作的建大校友和师生，都欢迎加入。',
     joinCta: '了解如何加入',
+  },
+  newyear: {
+    year: '2027',
+    title: '新年快乐',
+    sub: ['西安建筑科技大学美国校友会', '恭祝母校和全球校友'],
+    more: '看新年寄语',
+    greet: '致母校，致海内外建大人：',
+    body: [
+      '2026 年 12 月 5 日，我们在纽约有了自己的校友会。谢谢母校的牵挂，谢谢下班后、周末里出过力的每一位校友，也谢谢隔着时差上线的你。',
+      '新的一年，愿母校蒸蒸日上，愿各地校友平安顺遂、阖家幸福。不管你在哪座城市，这里都有建大人等着和你见面。',
+    ],
+    sign: '西安建筑科技大学美国校友会',
+    date: '2027 年元旦',
   },
   about: {
     eyebrow: 'About',
@@ -311,6 +326,7 @@ const en: Content = {
     founding: 'Founding meeting',
     alma: 'Our alma mater',
     join: 'Join us',
+    newyear: 'Happy New Year',
     notFound: 'Page not found',
   },
   langSwitch: '中文',
@@ -375,6 +391,7 @@ const en: Content = {
     latest: 'Latest news',
     all: 'All news',
     read: 'Read the article',
+    open: 'Open the card',
     source: 'Source',
     copy: 'Copy link',
     copied: 'Link copied',
@@ -392,6 +409,19 @@ const en: Content = {
     joinTitle: 'Every XAUAT alum is welcome',
     joinBody: 'If you studied, trained or taught at XAUAT and now live, study or work in the U.S., you are welcome.',
     joinCta: 'How to join',
+  },
+  newyear: {
+    year: '2027',
+    title: 'Happy New Year',
+    sub: ['From the XAUAT U.S. Alumni Association', 'to our university and alumni everywhere'],
+    more: 'Read our message',
+    greet: 'To our university, and to XAUAT alumni everywhere:',
+    body: [
+      'On December 5, 2026, we founded our own alumni association in New York. Thank you to the university for its care, to everyone who gave their evenings and weekends, and to those who joined online across the time zones.',
+      'We wish the university a thriving year, and every alum peace, health and happiness at home. Whatever city you are in, there are XAUAT people here who look forward to meeting you.',
+    ],
+    sign: 'XAUAT U.S. Alumni Association',
+    date: 'New Year 2027',
   },
   about: {
     eyebrow: 'About',

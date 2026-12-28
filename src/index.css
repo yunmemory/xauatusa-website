@@ -263,3 +263,33 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---- new year card (/2027/) ----
+   The gate stands on the lower edge of the screen. Units below are the photograph's own pixels (2000 wide), so the
+   skyline drawn behind the wall lines up with it at any size. */
+@font-face {
+  font-family: 'XAUAT New Year';
+  src: url('./assets/fonts/noto-serif-sc-900-newyear.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+.ny {
+  --wp: max(100vw, 108svh);
+  background: linear-gradient(to bottom, #050a1a 0%, #0a1430 38%, #182a52 72%, #2b4072 100%);
+}
+.ny-stage {
+  position: absolute;
+  left: 50%;
+  /* down to the paving in front of the steps; on wide screens the top of the wall (0.16 of the width) never rises above
+     58% of the height, so the words keep the sky to themselves */
+  top: max(100svh - 0.445 * var(--wp), 58svh - 0.16 * var(--wp));
+  width: var(--wp);
+  aspect-ratio: 2000 / 930;
+  transform: translateX(-50%);
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .ny-stage {
+    top: calc(80svh - 0.16 * var(--wp));
+  }
+}

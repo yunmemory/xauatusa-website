@@ -23,6 +23,7 @@ const PATHS: Record<PageId, string> = {
   founding: 'events/founding/',
   alma: 'alma/',
   join: 'join/',
+  newyear: '2027/',
   notFound: '404.html',
 }
 
@@ -68,7 +69,7 @@ function initialLang(): Lang {
 /* ------------------------------------------------------------------ */
 
 /** The page a nav item lights up for: an event's own page counts as Events. */
-const SECTION_OF: Partial<Record<PageId, PageId>> = { founding: 'events' }
+const SECTION_OF: Partial<Record<PageId, PageId>> = { founding: 'events', newyear: 'news' }
 
 function Layout({ page, title, children }: { page: PageId; title?: (isZh: boolean) => string; children: (c: C, isZh: boolean) => ReactNode }) {
   const [lang, setLang] = useState<Lang>(initialLang)

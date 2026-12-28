@@ -1,5 +1,5 @@
 import type { PageId } from '@/content'
-import { asset } from '@/site'
+import { articleHref, asset, href } from '@/site'
 
 /**
  * News articles live in content/news/<slug>.json, their pictures in public/news/<slug>/.
@@ -23,6 +23,8 @@ export type Article = {
   og?: string
   /** a page of the site with more on the same subject */
   related?: PageId
+  /** the item is a page of the site rather than an article: its card opens that page, and body stays empty */
+  page?: PageId
   zh: ArticleText
   /** optional; without it the Chinese text is shown to English readers, with a note */
   en?: ArticleText
@@ -34,6 +36,8 @@ const files = import.meta.glob<Article>('../content/news/*.json', { eager: true,
 export const articles: Article[] = Object.values(files).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
 
 export const textOf = (a: Article, isZh: boolean): ArticleText => (isZh ? a.zh : (a.en ?? a.zh))
+
+export const linkOf = (a: Article) => (a.page ? href(a.page) : articleHref(a.slug))
 
 export const imageOf = (a: Article, file: string) => asset(`news/${a.slug}/${file}`)
 

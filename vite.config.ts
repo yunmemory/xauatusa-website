@@ -13,6 +13,7 @@ const pages: Record<string, string> = {
   founding: "events/founding/index.html",
   alma: "alma/index.html",
   join: "join/index.html",
+  newyear: "2027/index.html",
   notfound: "404.html",
 };
 
@@ -28,11 +29,12 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 const newsDir = path.resolve(__dirname, "content/news");
 for (const file of fs.readdirSync(newsDir).filter((f) => f.endsWith(".json")).sort()) {
   const a = JSON.parse(fs.readFileSync(path.join(newsDir, file), "utf8")) as {
-    slug: string; date: string; cover: string; og?: string; zh: { title: string; summary: string };
+    slug: string; date: string; cover: string; og?: string; page?: string; zh: { title: string; summary: string };
   };
   if (!/^[a-z0-9-]+$/.test(a.slug) || `${a.slug}.json` !== file) throw new Error(`content/news/${file}: "slug" must match the file name (a-z, 0-9, -)`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date)) throw new Error(`content/news/${file}: "date" must be YYYY-MM-DD`);
   if (!fs.existsSync(path.resolve(__dirname, "public/news", a.slug, a.cover))) throw new Error(`content/news/${file}: cover picture public/news/${a.slug}/${a.cover} is missing`);
+  if (a.page) continue; // listed under News, but it opens a page of the site that has its own HTML file
   const url = `${SITE}news/${a.slug}/`;
   const image = SITE + (a.og ?? `news/${a.slug}/${a.cover}`);
   const html = `<!doctype html>
