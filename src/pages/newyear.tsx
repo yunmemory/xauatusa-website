@@ -8,15 +8,13 @@ import city3200 from '@/assets/newyear/city-3200.webp'
 import faces from '@/assets/newyear/faces.webp'
 import lights2000 from '@/assets/newyear/lights-2000.webp'
 import lights3200 from '@/assets/newyear/lights-3200.webp'
-import poster from '@/assets/newyear/video-poster.webp'
 import still from '@/assets/newyear/still-2000.webp'
 import seal from '@/assets/seal-hd.webp'
 import type { content } from '@/content'
 import { EASE, Reveal } from '@/fx'
 import { startScene, type Scene } from '@/newyear-scene'
 import { CopyLink } from '@/news-sections'
-import { Player } from '@/media'
-import { asset, href, mount } from '@/site'
+import { href, mount } from '@/site'
 
 type C = (typeof content)['zh']
 
@@ -136,10 +134,6 @@ function Letter({ c, isZh }: { c: C; isZh: boolean }) {
             </div>
             <img src={seal} alt="" width={64} height={64} className="h-16 w-16" />
           </div>
-        </Reveal>
-        <Reveal className="mx-auto mt-20 max-w-[400px] sm:mt-24">
-          <Player src={asset('media/new-year-2027.mp4')} poster={poster} title={t.video} playLabel={t.play} ratio="3 / 4" />
-          <p className="mt-4 text-center text-[15px] text-brand-stone">{t.video}</p>
         </Reveal>
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-brand/15 pt-8">
           <CopyLink url="https://xauatusa.org/2027/" c={c} />

@@ -12,6 +12,8 @@ export type Block =
   | (Picture & { caption: string; narrow?: boolean })
   /** two pictures side by side under one caption */
   | { pair: [Picture, Picture]; caption: string }
+  /** a video with its still; ratio is width / height, the way CSS writes it */
+  | { video: string; poster: string; ratio: string; caption: string }
 export type ArticleText = { title: string; summary: string; source: string; body: Block[] }
 export type Article = {
   slug: string
@@ -25,6 +27,8 @@ export type Article = {
   related?: PageId
   /** the item is a page of the site rather than an article: its card opens that page, and body stays empty */
   page?: PageId
+  /** false keeps the item off the home page; it is still listed under News */
+  home?: boolean
   zh: ArticleText
   /** optional; without it the Chinese text is shown to English readers, with a note */
   en?: ArticleText

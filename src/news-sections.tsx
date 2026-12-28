@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Check, ChevronRight, Link2 } from 'lucide-react'
 import type { content } from '@/content'
 import { Reveal, Twinkles } from '@/fx'
+import { Player } from '@/media'
 import { articles, formatDate, imageOf, linkOf, textOf, type Article } from '@/news'
 import { href } from '@/site'
 
@@ -96,7 +97,7 @@ export function NewsList({ c, isZh }: { c: C; isZh: boolean }) {
 /* ------------------------------------------------------------------ */
 
 export function LatestNews({ c, isZh }: { c: C; isZh: boolean }) {
-  const [first, ...rest] = articles
+  const [first, ...rest] = articles.filter((a) => a.home !== false)
   if (!first) return null
   return (
     <section className="bg-brand-ivory py-20 sm:py-32">
@@ -201,6 +202,14 @@ export function ArticlePage({ a, c, isZh }: { a: Article; c: C; isZh: boolean })
                 >
                   {b.p}
                 </p>
+              )
+            }
+            if ('video' in b) {
+              return (
+                <figure key={i} className="mx-auto my-8 max-w-[440px] sm:my-10">
+                  <Player src={imageOf(a, b.video)} poster={imageOf(a, b.poster)} title={b.caption} playLabel={c.news.play} ratio={b.ratio} />
+                  <figcaption className="mt-3 text-center text-[14px] leading-[1.6] text-brand-stone">{b.caption}</figcaption>
+                </figure>
               )
             }
             const eager = firstImage

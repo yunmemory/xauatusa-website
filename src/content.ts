@@ -95,6 +95,7 @@ const zh = {
     all: '全部动态',
     read: '阅读全文',
     open: '打开贺卡',
+    play: '播放',
     source: '稿件来源',
     copy: '复制链接',
     copied: '链接已复制',
@@ -125,8 +126,6 @@ const zh = {
     ],
     sign: '西安建筑科技大学美国校友会',
     date: '2027 年元旦',
-    video: '双节祝福视频',
-    play: '播放',
   },
   about: {
     eyebrow: 'About',
@@ -283,7 +282,7 @@ const zh = {
   join: {
     eyebrow: 'Join Us',
     title: '欢迎每一位建大人',
-    who: '西安建筑科技大学及其前身院校的校友、华清学院毕业生，以及曾在建大学习、进修、访学或任教的朋友，只要在美国生活、学习或工作，都欢迎加入。不在美国的校友和留学生，可以申请成为全球会员。校友会不收会员费。',
+    who: '西安建筑科技大学及其前身院校的校友、华清学院毕业生，以及曾在建大学习、进修、访学或任教的朋友，都欢迎加入。不在美国的校友和留学生，可以申请成为全球会员。校友会不收会员费。',
     steps: [
       { t: '写信给我们', d: `发邮件到 ${EMAIL}，写上姓名、入学年份、专业和所在城市。` },
       { t: '核验身份', d: '秘书处确认后，会邀请你加入美国校友微信群。' },
@@ -394,6 +393,7 @@ const en: Content = {
     all: 'All news',
     read: 'Read the article',
     open: 'Open the card',
+    play: 'Play',
     source: 'Source',
     copy: 'Copy link',
     copied: 'Link copied',
@@ -424,8 +424,6 @@ const en: Content = {
     ],
     sign: 'XAUAT U.S. Alumni Association',
     date: 'New Year 2027',
-    video: 'Season\u2019s greetings from the association',
-    play: 'Play',
   },
   about: {
     eyebrow: 'About',
@@ -582,7 +580,7 @@ const en: Content = {
   join: {
     eyebrow: 'Join Us',
     title: 'Every XAUAT alum is welcome',
-    who: 'Graduates of XAUAT and its predecessor institutions, Huaqing College graduates, and anyone who has studied, trained, visited or taught at XAUAT — if you live, study or work in the U.S., you are welcome. Alumni and students outside the U.S. may apply to become global members. There is no membership fee.',
+    who: 'Graduates of XAUAT and its predecessor institutions, Huaqing College graduates, and anyone who has studied, trained, visited or taught at XAUAT are all welcome. Alumni and students outside the U.S. may apply to become global members. There is no membership fee.',
     steps: [
       { t: 'Write to us', d: `Email ${EMAIL} with your name, year of entry, major and city.` },
       { t: 'Verification', d: 'Once confirmed, the secretariat will invite you to our U.S. alumni WeChat group.' },

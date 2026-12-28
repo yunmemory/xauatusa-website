@@ -1,0 +1,38 @@
+{
+  "slug": "2026-holiday-greeting",
+  "date": "2026-12-26",
+  "cover": "cover.webp",
+  "home": false,
+  "zh": {
+    "title": "美国校友会恭祝母校和全球校友双节快乐",
+    "summary": "圣诞、元旦之际，西安建筑科技大学美国校友会向母校和全球校友送上祝福视频。",
+    "source": "美国校友会",
+    "body": [
+      {
+        "p": "圣诞、元旦之际，西安建筑科技大学美国校友会恭祝母校和全球校友双节快乐。愿母校桃李满天下，愿校友四海皆安。"
+      },
+      {
+        "video": "greeting.mp4",
+        "poster": "poster.webp",
+        "ratio": "3 / 4",
+        "caption": "双节祝福视频"
+      }
+    ]
+  },
+  "en": {
+    "title": "Season's greetings to our university and alumni everywhere",
+    "summary": "A short holiday video from the XAUAT U.S. Alumni Association.",
+    "source": "XAUAT U.S. Alumni Association",
+    "body": [
+      {
+        "p": "The XAUAT U.S. Alumni Association wishes our university and alumni everywhere a merry Christmas and a happy New Year."
+      },
+      {
+        "video": "greeting.mp4",
+        "poster": "poster.webp",
+        "ratio": "3 / 4",
+        "caption": "Holiday greeting video (in Chinese)"
+      }
+    ]
+  }
+}
