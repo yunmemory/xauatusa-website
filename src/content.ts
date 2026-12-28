@@ -125,6 +125,8 @@ const zh = {
     ],
     sign: '西安建筑科技大学美国校友会',
     date: '2027 年元旦',
+    video: '双节祝福视频',
+    play: '播放',
   },
   about: {
     eyebrow: 'About',
@@ -422,6 +424,8 @@ const en: Content = {
     ],
     sign: 'XAUAT U.S. Alumni Association',
     date: 'New Year 2027',
+    video: 'Season\u2019s greetings from the association',
+    play: 'Play',
   },
   about: {
     eyebrow: 'About',

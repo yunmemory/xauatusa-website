@@ -276,7 +276,7 @@
 }
 .ny {
   --wp: max(100vw, 108svh);
-  background: linear-gradient(to bottom, #050a1a 0%, #0a1430 38%, #182a52 72%, #2b4072 100%);
+  background: linear-gradient(to bottom, #0f1a33 0%, #16233f 30%, #26345a 58%, #26345a 100%);
 }
 .ny-stage {
   position: absolute;
@@ -292,4 +292,12 @@
   .ny-stage {
     top: calc(80svh - 0.16 * var(--wp));
   }
+}
+/* light from the fireworks on the paving; the colour is set from the scene, frame by frame */
+.ny-light {
+  position: absolute;
+  inset: 84% 0 0;
+  background: linear-gradient(to bottom, transparent, var(--ny-light, transparent) 45%);
+  opacity: 0.4;
+  mix-blend-mode: screen;
 }
