@@ -111,7 +111,7 @@ const zh = {
       { page: 'alma', t: '母校', d: '校史、宣传片、老照片和校歌。' },
     ] as { page: PageId; t: string; d: string }[],
     joinTitle: '欢迎每一位建大人',
-    joinBody: '在美国生活、学习或工作的建大校友和师生，都欢迎加入。',
+    joinBody: '建大校友和师生，都欢迎加入。',
     joinCta: '了解如何加入',
   },
   newyear: {
@@ -409,7 +409,7 @@ const en: Content = {
       { page: 'alma', t: 'XAUAT', d: 'History, the university film, archive photos and the anthem.' },
     ],
     joinTitle: 'Every XAUAT alum is welcome',
-    joinBody: 'If you studied, trained or taught at XAUAT and now live, study or work in the U.S., you are welcome.',
+    joinBody: 'If you studied, trained or taught at XAUAT, you are welcome.',
     joinCta: 'How to join',
   },
   newyear: {
