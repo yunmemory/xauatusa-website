@@ -1,0 +1,1 @@
+import{a as e,o as t,t as n}from"./news-sections-B9x1HVm6.js";import{S as r,a as i,i as a}from"./site-BNM0GCl8.js";var o=r(),s=e.find(e=>e.slug===document.documentElement.dataset.article);s?i(`news`,(e,t)=>(0,o.jsx)(n,{a:s,c:e,isZh:t}),e=>t(s,e).title):window.location.replace(a(`news`));

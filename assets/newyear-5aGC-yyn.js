@@ -1,0 +1,1 @@
+import{S as e,a as t}from"./site-BNM0GCl8.js";import{t as n}from"./letter-D87wCGcW.js";import{t as r}from"./newyear-card-DM1yRFtq.js";var i=e();t(`newyear`,(e,t)=>(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(r,{c:e,isZh:t}),(0,i.jsx)(n,{c:e,isZh:t,t:e.newyear,url:`https://xauatusa.org/2027/`})]}));
